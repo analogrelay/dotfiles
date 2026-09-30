@@ -1,0 +1,28 @@
+export EDITOR=vi
+export PATH="$HOME/.local/bin:$PATH"
+
+if [ -n "$ZSH_VERSION" ]; then
+    IN_ZSH=true
+    IN_BASH=false
+    SHELL_NAME="zsh"
+elif [ -n "$BASH_VERSION" ]; then
+    IN_BASH=true
+    IN_ZSH=false
+    SHELL_NAME="bash"
+fi
+
+if $IN_ZSH; then
+    export ZSH="$HOME/.oh-my-zsh"
+    ZSH_THEME="robbyrussell"
+    plugins=(git jj)
+
+    source $ZSH/oh-my-zsh.sh
+fi
+
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate $SHELL_NAME)"
+fi
+
+if [ -e /opt/homebrew/bin/brew ]; then
+	eval "$(/opt/homebrew/bin/brew shellenv $SHELL_NAME)"
+fi
