@@ -1,0 +1,64 @@
+#!/bin/sh
+# Git's SSH signing protocol is also supported by jj's SSH backend.
+set -eu
+
+# Only explicit boolean overrides bypass session detection.
+mode=${IS_AI_AGENT:-}
+case "$mode" in
+    0|1) ;;
+    *)
+        if [ -n "${CODEX_THREAD_ID:-}${CODEX_SESSION_ID:-}${COPILOT_AGENT_SESSION_ID:-}" ]; then
+            mode=1
+        else
+            mode=0
+        fi
+        ;;
+esac
+
+# Only redirect signing, never verification or other ssh-keygen operations.
+operation=
+previous=
+for argument do
+    if [ "$previous" = -Y ]; then operation=$argument; fi
+    previous=$argument
+done
+
+if [ "$mode" = 1 ] && [ "$operation" = sign ]; then
+    key="$HOME/.ssh/agent-signing-key"
+    if [ ! -r "$key" ]; then
+        echo "git-ssh-sign: missing agent key; run chezmoi apply interactively" >&2
+        exit 1
+    fi
+    # Rotate the original arguments, replacing the value following -f.
+    remaining=$#
+    previous=
+    found=false
+    while [ "$remaining" -gt 0 ]; do
+        argument=$1
+        shift
+        if [ "$previous" = -f ]; then
+            argument=$key
+            found=true
+        fi
+        previous=$argument
+        # Git adds -U for a public signingkey; the replacement is private.
+        if [ "$argument" != -U ]; then set -- "$@" "$argument"; fi
+        remaining=$((remaining - 1))
+    done
+    if [ "$found" != true ]; then
+        echo "git-ssh-sign: signing invocation has no -f key argument" >&2
+        exit 2
+    fi
+    # An empty passphrase must never trigger a prompt or use the SSH agent.
+    exec ssh-keygen -P '' "$@"
+fi
+
+{{- if eq .chezmoi.os "darwin" }}
+exec /Applications/1Password.app/Contents/MacOS/op-ssh-sign "$@"
+{{- else if eq .chezmoi.os "windows" }}
+exec "{{ .chezmoi.homeDir }}/AppData/Local/Microsoft/WindowsApps/op-ssh-sign.exe" "$@"
+{{- else if .env.wsl }}
+exec /mnt/c/Users/ashleyst/AppData/Local/Microsoft/WindowsApps/op-ssh-sign-wsl.exe "$@"
+{{- else }}
+exec ssh-keygen "$@"
+{{- end }}

@@ -1,0 +1,348 @@
+notify = ["/Users/ashley/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+model = "gpt-6.1-sol"
+model_reasoning_effort = "low"
+approvals_reviewer = "auto_review"
+service_tier = "default"
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir", "context-remaining", "context-used", "five-hour-limit", "weekly-limit"]
+status_line_use_colors = true
+session_picker_view = "dense"
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 1
+gpt-6-astra = 1
+"gpt-6.1-sol" = 4
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/Users/ashley/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/Users/ashley/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.codex-observability-plugin]
+source_type = "git"
+source = "https://github.com/langfuse/codex-observability-plugin.git"
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."google-calendar@openai-curated"]
+enabled = true
+
+[plugins."slack@openai-curated"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."tracing@codex-observability-plugin"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[features]
+js_repl = false
+
+[mcp_servers.node_repl]
+args = []
+command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/ashley/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+CODEX_HOME = "/Users/ashley/.codex"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1027.51404"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/ashley/.codex/plugins/cache/openai-bundled/browser/26.1027.51404/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_SERVICE_PATH = "/Users/ashley/.codex/computer-use/Codex Computer Use.app"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+
+[mcp_servers.computer-use]
+command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+args = ["mcp"]
+cwd = "."
+enabled = false
+
+[shell_environment_policy.set]
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "939555af59361e95b1f064181829c9dfc4ac99599d1b9949596900443ac15787"
+IS_AI_AGENT = "1"
+
+[desktop]
+conversationDetailMode = "STEPS_PROSE"
+ambient-suggestions-enabled = false
+followUpQueueMode = "queue"
+appearanceLightCodeThemeId = "rose-pine"
+appearanceTheme = "dark"
+appearanceDarkCodeThemeId = "gruvbox"
+
+[desktop.appearanceLightChromeTheme]
+accent = "#d7827e"
+accentSource = "custom"
+contrast = 45
+ink = "#575279"
+opaqueWindows = false
+surface = "#faf4ed"
+
+[desktop.appearanceLightChromeTheme.fonts]
+
+[desktop.appearanceLightChromeTheme.semanticColors]
+diffAdded = "#56949f"
+diffRemoved = "#797593"
+skill = "#907aa9"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#458588"
+accentSource = "custom"
+contrast = 60
+ink = "#ebdbb2"
+opaqueWindows = false
+surface = "#282828"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#ebdbb2"
+diffRemoved = "#cc241d"
+skill = "#b16286"
+
+[projects."/Users/ashley/.local/share/chezmoi"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev_old/fleet-apps/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/savoir/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/foundry/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/pinky"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/voxelverse/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/ledger/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/dispatch/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/faire/main"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/fleet-apps"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/Documents/Codex/2026-09-20/i-want-to-integrate-spec-kit"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/faire"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/Documents/Codex/2026-09-22/can"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/analogcity"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/Documents/Codex/2026-09-22/how-x20"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/analogcity/.gc/agents/bd.dog-1"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/ludi"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/qlang"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/fireport"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/ledger"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/Documents/ChatGPT/Rust Effect System"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/verified-cosmos"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/theca"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/foundry"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/piper"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/alpinerescue"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/polaris"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/ynab-mcp-server"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/lunchbox"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/stardrive"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/finos"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/fleet-salt"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/kinwall"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/storyteller"]
+trust_level = "trusted"
+
+[projects."/Users/ashley/dev/familyos"]
+trust_level = "trusted"
+
+[hooks.state]
+
+[hooks.state."browser@openai-bundled:plugin.json#hooks[0]:stop:0:0"]
+trusted_hash = "sha256:317a07045dfc95aef2e80c55428a2f817e2768be867e3b1ef29a73da8636ae7f"
+enabled = true
+
+[hooks.state."tracing@codex-observability-plugin:hooks/hooks.json:stop:0:0"]
+trusted_hash = "sha256:69a05cbfa6984ec5f1433343b45480d5239c119e7332ae863f9865edc2efec74"
+enabled = true
+trusted_content_hash = "sha256:f8112f4fac96878e77429ad0bda9b766822d00717df91f99dcbf6c589d0c15fd"
+
+[hooks.state."/Users/ashley/dev/savoir/main/.codex/hooks.json:pre_compact:0:0"]
+trusted_hash = "sha256:1f647821c1b2d16b397ca09bb1c76c71f74b04e8e13abf4abcd044a1ae82e0f7"
+
+[hooks.state."/Users/ashley/dev/savoir/main/.codex/hooks.json:post_compact:0:0"]
+trusted_hash = "sha256:53280fbd74d122ef0607f320dacf407b21cba0e448f2cf5982c6d5b1074933c8"
+
+[hooks.state."/Users/ashley/dev/savoir/main/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:392a61a090ba7d6aab6ab0fb0f82f3df3d6a380ee81f60f00af3bd42025d51a9"
+
+[hooks.state."/Users/ashley/dev/savoir/main/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:61bc468420addc4d83d288a4311e1409cc89cbbd9f44fec2e1039512d20fab86"
+
+[hooks.state."/Users/ashley/dev/dispatch/main/.codex/hooks.json:pre_compact:0:0"]
+trusted_hash = "sha256:1f647821c1b2d16b397ca09bb1c76c71f74b04e8e13abf4abcd044a1ae82e0f7"
+
+[hooks.state."/Users/ashley/dev/dispatch/main/.codex/hooks.json:post_compact:0:0"]
+trusted_hash = "sha256:53280fbd74d122ef0607f320dacf407b21cba0e448f2cf5982c6d5b1074933c8"
+
+[hooks.state."/Users/ashley/dev/dispatch/main/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:392a61a090ba7d6aab6ab0fb0f82f3df3d6a380ee81f60f00af3bd42025d51a9"
+
+[hooks.state."/Users/ashley/dev/dispatch/main/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:61bc468420addc4d83d288a4311e1409cc89cbbd9f44fec2e1039512d20fab86"
+
+[hooks.state."/Users/ashley/dev/faire/main/.codex/hooks.json:pre_compact:0:0"]
+trusted_hash = "sha256:1f647821c1b2d16b397ca09bb1c76c71f74b04e8e13abf4abcd044a1ae82e0f7"
+
+[hooks.state."/Users/ashley/dev/faire/main/.codex/hooks.json:post_compact:0:0"]
+trusted_hash = "sha256:53280fbd74d122ef0607f320dacf407b21cba0e448f2cf5982c6d5b1074933c8"
+
+[hooks.state."/Users/ashley/dev/faire/main/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:392a61a090ba7d6aab6ab0fb0f82f3df3d6a380ee81f60f00af3bd42025d51a9"
+
+[hooks.state."/Users/ashley/dev/faire/main/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:61bc468420addc4d83d288a4311e1409cc89cbbd9f44fec2e1039512d20fab86"
+
+[hooks.state."browser@openai-bundled:plugin.json#hooks[0]:subagent_stop:0:0"]
+trusted_hash = "sha256:2d941ada38ef1d54b6f5751c877d2219e81069061b50da10e4a8d7cd8896114d"
+
+[hooks.state."browser@openai-bundled:plugin.json#hooks[0]:interrupt:0:0"]
+trusted_hash = "sha256:cfee3430fc26a74355b330218d7aa3408d61072375278589d3fb9ccb3cb6952a"
+
+[hooks.state."unified-computer-use@openai-bundled:plugin.json#hooks[0]:subagent_stop:0:0"]
+trusted_hash = "sha256:9dc8e6e56fe1aaed56eba99d13697c5e0737ee0980c5437991b3480efef75667"
+
+[hooks.state."unified-computer-use@openai-bundled:plugin.json#hooks[0]:stop:0:0"]
+trusted_hash = "sha256:f41fe6e03250f6b7048987873f93fb818aaef2f9a068e21a9899a7ac3d78659b"
+enabled = false
+
+[hooks.state."unified-computer-use@openai-bundled:plugin.json#hooks[0]:interrupt:0:0"]
+trusted_hash = "sha256:0496e3a5d01598c776cf9dea1070a1c5ea15487419772a9c3699afb731bcb90c"
+
+[hooks.state."/Users/ashley/dev/faire/.codex/hooks.json:pre_compact:0:0"]
+trusted_hash = "sha256:bee211b62b8da88e328988459beb14de6916eaa426323994d9a7ea9a25d8e386"
+
+[hooks.state."/Users/ashley/dev/faire/.codex/hooks.json:post_compact:0:0"]
+trusted_hash = "sha256:53280fbd74d122ef0607f320dacf407b21cba0e448f2cf5982c6d5b1074933c8"
+
+[hooks.state."/Users/ashley/dev/faire/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:10ff376f8efe2e535077b7600c0cda5dea8539e872fa2ca1f0e8a5455c50fdf6"
+
+[hooks.state."/Users/ashley/dev/faire/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:4fa9de4c2dfb3774df70354a095e680c079f451e46074894b0b53b8a7fcd708e"
+
+[hooks.state."/Users/ashley/dev/analogcity/.codex/hooks.json:pre_compact:0:0"]
+trusted_hash = "sha256:bee211b62b8da88e328988459beb14de6916eaa426323994d9a7ea9a25d8e386"
+
+[hooks.state."/Users/ashley/dev/analogcity/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:10ff376f8efe2e535077b7600c0cda5dea8539e872fa2ca1f0e8a5455c50fdf6"
+
+[hooks.state."/Users/ashley/dev/analogcity/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:4fa9de4c2dfb3774df70354a095e680c079f451e46074894b0b53b8a7fcd708e"
+
+[hooks.state."/Users/ashley/dev/analogcity/.codex/hooks.json:user_prompt_submit:0:1"]
+trusted_hash = "sha256:e6c6f7c552feb7aaf44febe3d3bbe447407537db3f88ea318606025328b184d3"
+
+[hooks.state."/Users/ashley/dev/faire/.codex/hooks.json:user_prompt_submit:0:1"]
+trusted_hash = "sha256:e6c6f7c552feb7aaf44febe3d3bbe447407537db3f88ea318606025328b184d3"
+
+[hooks.state."/Users/ashley/dev/analogcity/.gc/agents/bd.dog-1/.codex/hooks.json:pre_compact:0:0"]
+trusted_hash = "sha256:bee211b62b8da88e328988459beb14de6916eaa426323994d9a7ea9a25d8e386"
+
+[hooks.state."/Users/ashley/dev/analogcity/.gc/agents/bd.dog-1/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:10ff376f8efe2e535077b7600c0cda5dea8539e872fa2ca1f0e8a5455c50fdf6"
+
+[hooks.state."/Users/ashley/dev/analogcity/.gc/agents/bd.dog-1/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:4fa9de4c2dfb3774df70354a095e680c079f451e46074894b0b53b8a7fcd708e"
+
+[hooks.state."/Users/ashley/dev/analogcity/.gc/agents/bd.dog-1/.codex/hooks.json:user_prompt_submit:0:1"]
+trusted_hash = "sha256:e6c6f7c552feb7aaf44febe3d3bbe447407537db3f88ea318606025328b184d3"
