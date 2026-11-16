@@ -18,6 +18,7 @@
 
 [gpg "ssh"]
   program = "{{ .chezmoi.homeDir }}/.local/bin/git-ssh-sign"
+  allowedSignersFile = "{{ .chezmoi.homeDir }}/.ssh/allowed_signers"
 
 {{- if eq .chezmoi.os "windows" }}
 [core]
