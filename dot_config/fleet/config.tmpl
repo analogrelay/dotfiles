@@ -1,0 +1,14 @@
+{{- $machineProfiles := get . "profiles" | default (list) -}}
+{{- $machineRole := get . "role" | default "" -}}
+{{- $machineRealm := get . "realm" | default "" -}}
+{{- $machineOS := .chezmoi.os -}}
+{{- $osRelease := .chezmoi.osRelease | default (dict) -}}
+{{- $distroID := get $osRelease "id" | default "" -}}
+{{- $distroLike := get $osRelease "idLike" | default "" | splitList " " -}}
+
+export FLEET_PROFILES="{{ $machineProfiles | join " " }}"
+export FLEET_ROLE="{{ $machineRole }}"
+export FLEET_REALM="{{ $machineRealm }}"
+export FLEET_OS="{{ $machineOS }}"
+export FLEET_DISTRO_ID="{{ $distroID }}"
+export FLEET_DISTRO_LIKE="{{ $distroLike | join " " }}"

@@ -1,3 +1,5 @@
+source "$HOME/.config/fleet/config"
+
 export EDITOR=vi
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -25,4 +27,11 @@ fi
 
 if [ -e /opt/homebrew/bin/brew ]; then
 	eval "$(/opt/homebrew/bin/brew shellenv $SHELL_NAME)"
+fi
+
+AGENCY_PATH="$HOME/.config/agency/CurrentVersion"
+if [[ -d "$AGENCY_PATH" ]]; then
+    if [[ ":${PATH}:" != *":$HOME/.config/agency/CurrentVersion:"* ]]; then
+        export PATH="$HOME/.config/agency/CurrentVersion:${PATH}"
+    fi
 fi

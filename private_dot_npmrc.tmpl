@@ -1,0 +1,4 @@
+{{- $machineRealm := get . "realm" | default "" -}}
+{{- if eq $machineRealm "work" -}}
+allow-remote=all
+{{- end }}

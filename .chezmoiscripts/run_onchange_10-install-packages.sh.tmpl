@@ -7,6 +7,7 @@
 {{- $distroID := get $osRelease "id" | default "" -}}
 {{- $distroLike := get $osRelease "idLike" | default "" | splitList " " -}}
 {{- $packages := list -}}
+{{- $manualPackages := list -}}
 {{- range $group := .packages.groups -}}
   {{- $relevant := true -}}
   {{- range $condition, $expected := get $group "if" -}}
@@ -33,14 +34,18 @@
   {{- if $relevant -}}
     {{- debugf "group %q is relevant, installing..." (get $group "name") -}}
     {{- range $package := get $group "packages" -}}
-      {{- $packageSpec := get $package "mise" -}}
-      {{- if not $packageSpec -}}
-        {{- fail (printf "unsupported package provider in group %q" (get $group "name")) -}}
+      {{- if hasKey $package "manual" -}}
+        {{- $manualPackages = append $manualPackages (get $package "manual") -}}
+      {{- else -}}
+        {{- $packageSpec := get $package "mise" -}}
+        {{- if not $packageSpec -}}
+          {{- fail (printf "unsupported package provider in group %q" (get $group "name")) -}}
+        {{- end -}}
+        {{- if not (contains "@" $packageSpec) -}}
+          {{- $packageSpec = printf "%s@latest" $packageSpec -}}
+        {{- end -}}
+        {{- $packages = append $packages $packageSpec -}}
       {{- end -}}
-      {{- if not (contains "@" $packageSpec) -}}
-        {{- $packageSpec = printf "%s@latest" $packageSpec -}}
-      {{- end -}}
-      {{- $packages = append $packages $packageSpec -}}
     {{- end -}}
   {{- else -}}
     {{- debugf "group %q is not relevant, skipping" (get $group "name") -}}
@@ -49,10 +54,11 @@
 #!/bin/sh
 
 # packages.yaml: {{ $packagesDataHash }}
-{{- if eq (len $packages) 0 }}
+{{- if and (eq (len $packages) 0) (eq (len $manualPackages) 0) }}
 echo 'No mise packages apply to this machine.'
 exit 0
-{{- else }}
+{{- end }}
+{{- if gt (len $packages) 0 }}
 if [ ! -x ~/.local/bin/mise ]; then
     echo 'mise is required to install packages.' >&2
     exit 1
@@ -61,6 +67,12 @@ fi
 MISE_GLOBAL_CONFIG_FILE="$HOME/.config/mise/config.toml" \
     ~/.local/bin/mise --yes use --global \
 {{- range $index, $package := $packages }}
-        {{ $package | quote }}{{ if lt (add1 $index) (len $packages) }} \{{ end }}
+        {{ $package | quote }}{{ if lt (add1 $index) (len $packages) }} \{{ else }} || exit $?{{ end }}
 {{- end }}
+{{- end }}
+{{- range $package := $manualPackages }}
+
+if ! sh -c '{{ get $package "test" | replace "'" "'\"'\"'" }}'; then
+    sh -c '{{ get $package "run" | replace "'" "'\"'\"'" }}' || exit $?
+fi
 {{- end }}

@@ -1,5 +1,6 @@
 {{- $machineProfiles := get . "profiles" | default (list) -}}
 {{- $packages := list -}}
+{{- $manualPackages := list -}}
 {{- range $group := .packages.groups -}}
   {{- $relevant := true -}}
   {{- range $condition, $expected := get $group "if" -}}
@@ -32,12 +33,16 @@
   {{- if $relevant -}}
     {{- debugf "group %q is relevant" (get $group "name") }}
     {{- range $package := get $group "packages" -}}
-      {{- $packageId := get $package "winget" -}}
-      {{- debugf "attempting to install winget package %q" $packageId }}
-      {{- if not $packageId -}}
-        {{- fail (printf "unsupported package provider in group %q" (get $group "name")) -}}
+      {{- if hasKey $package "manual" -}}
+        {{- $manualPackages = append $manualPackages (get $package "manual") -}}
+      {{- else -}}
+        {{- $packageId := get $package "winget" -}}
+        {{- debugf "attempting to install winget package %q" $packageId }}
+        {{- if not $packageId -}}
+          {{- fail (printf "unsupported package provider in group %q" (get $group "name")) -}}
+        {{- end -}}
+        {{- $packages = append $packages (dict "PackageIdentifier" $packageId) -}}
       {{- end -}}
-      {{- $packages = append $packages (dict "PackageIdentifier" $packageId) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -45,10 +50,11 @@
     throw 'This package installation script only supports Windows.'
   }
 
-{{- if eq (len $packages) 0 }}
+{{- if and (eq (len $packages) 0) (eq (len $manualPackages) 0) }}
 Write-Verbose 'No WinGet packages apply to this machine.'
 exit 0
-{{- else -}}
+{{- end -}}
+{{- if gt (len $packages) 0 -}}
 {{- $sourceDetails := dict "Name" "winget" "Identifier" "Microsoft.Winget.Source_8wekyb3d8bbwe" "Argument" "https://cdn.winget.microsoft.com/cache" "Type" "Microsoft.PreIndexed.Package" -}}
 {{- $manifest := dict "$schema" "https://aka.ms/winget-packages.schema.2.0.json" "Sources" (list (dict "SourceDetails" $sourceDetails "Packages" $packages)) -}}
 $manifest = @'
@@ -66,4 +72,18 @@ try {
 finally {
     Remove-Item -LiteralPath $tempFile -Force -ErrorAction SilentlyContinue
 }
+{{- end }}
+{{- if gt (len $manualPackages) 0 }}
+
+$powerShell = (Get-Process -Id $PID).Path
+{{- range $package := $manualPackages }}
+
+& $powerShell -NoProfile -NonInteractive -Command '{{ get $package "test" | replace "'" "''" }}'
+if ($LASTEXITCODE -ne 0) {
+    & $powerShell -NoProfile -NonInteractive -Command '{{ get $package "run" | replace "'" "''" }}'
+    if ($LASTEXITCODE -ne 0) {
+        throw "Manual package installation failed with exit code $LASTEXITCODE."
+    }
+}
+{{- end }}
 {{- end }}

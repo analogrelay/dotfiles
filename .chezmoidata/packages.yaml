@@ -34,3 +34,12 @@ packages:
         - mise: lazygit
         - mise: copilot
         - mise: 1password-cli
+    
+    - name: "unix.work"
+      if:
+        os: unix
+        realm: work
+      packages:
+        - manual:
+            test: command -v agency
+            run: curl -sSfL https://aka.ms/InstallTool.sh | sh -s agency 
